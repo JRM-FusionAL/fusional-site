@@ -78,10 +78,7 @@ export default function Home() {
             Less time sorting inquiries. More time doing the work.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-paper/80">
-            I help small businesses put AI to work on one recurring task.
-            Start with customer inquiries: summarize the request, draft a
-            response for your review, and record the next step in the tools
-            your team already uses.
+            FusionAL implements one AI workflow for businesses — summarizing inquiries, drafting replies for human review, and recording the next step.
           </p>
           <p className="mt-4 text-sm italic text-paper/50">
             Keep it{" "}

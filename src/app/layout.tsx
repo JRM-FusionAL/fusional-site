@@ -29,11 +29,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://fusional.dev"),
   title: "FusionAL — AI Implementation for Small Businesses",
   description:
-    "AI implementation for small businesses. Summarize inquiries, prepare responses for human review, and record the next step using your existing tools.",
+    "FusionAL implements one AI workflow for businesses — summarizing inquiries, drafting replies for human review, and recording the next step.",
   openGraph: {
     title: "FusionAL — AI Implementation for Small Businesses",
     description:
-      "AI implementation for small businesses. Summarize inquiries, prepare responses for human review, and record the next step using your existing tools.",
+      "FusionAL implements one AI workflow for businesses — summarizing inquiries, drafting replies for human review, and recording the next step.",
     url: "https://fusional.dev",
     siteName: "FusionAL",
     images: [{ url: "/assets/og-card.jpg", width: 1200, height: 630 }],
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "FusionAL — AI Implementation for Small Businesses",
     description:
-      "AI implementation for small businesses. Summarize inquiries, prepare responses for human review, and record the next step using your existing tools.",
+      "FusionAL implements one AI workflow for businesses — summarizing inquiries, drafting replies for human review, and recording the next step.",
     images: ["/assets/og-card.jpg"],
   },
 };
