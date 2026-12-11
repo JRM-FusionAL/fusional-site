@@ -19,6 +19,14 @@ test('all existing page routes remain, with no direct payment enrollment', () =>
   }
 });
 
+test('hero and shared metadata preserve the exact approved positioning', () => {
+  const positioning = 'FusionAL implements one AI workflow for businesses — summarizing inquiries, drafting replies for human review, and recording the next step.';
+  const hero = page().split('<section')[1].split('</section>')[0];
+  assert.ok(hero.includes(positioning));
+  const descriptions = [...read('src/app/layout.tsx').matchAll(/description:\s*"([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(descriptions, [positioning, positioning, positioning]);
+});
+
 test('home and shared metadata lead with lower-risk workflow services', () => {
   const home = normalize(page());
   const layout = read('src/app/layout.tsx');
@@ -78,9 +86,11 @@ test('legacy projects are historical, not current priced enrollment', () => {
   assert.match(form, /Request a conversation/);
 });
 
-test('historical payment URLs remain intact without marketing imports', () => {
+test('production payment URLs remain intact, including workflow tiers and legacy quote', () => {
   const links = read('src/lib/links.ts');
-  for (const token of ['8x25kC3QE8qWgOt2d533W05', 'dRmbJ00EsePk69PeZR33W06', 'aFabJ05YM8qW2XD19133W07', '7sY4gyevi22y41HcRJ33W00', '28E8wO2MA4aGaq5bNF33W02', '14A9AScnafTo7dT04X33W01', 'bJeaEWbj6cHc7dT3h933W04', '00w4gycnagXs2XDeZR33W03']) {
+  // PR #29 retired AIOS/Canvas URLs and added the approved workflow tiers.
+  // Preserve the production contract, rather than restoring retired offers.
+  for (const token of ['8x25kC3QE8qWgOt2d533W05', 'dRmbJ00EsePk69PeZR33W06', 'aFabJ05YM8qW2XD19133W07', '28EfZg2MAgXs69P8Bt33W08', '7sY8wObj66iOfKpeZR33W09', '3cI5kC4UIgXscydaJB33W0a', '00w4gycnagXs2XDeZR33W03']) {
     assert.ok(links.includes(`https://buy.stripe.com/${token}`));
   }
 });
