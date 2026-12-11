@@ -11,6 +11,17 @@ const page = (route = '') => read(`src/app/${route ? `${route}/` : ''}page.tsx`)
 const normalize = (text) => text.replace(/\s+/g, ' ');
 const routes = ['', 'small-business-ai', 'mcp-access-audit', 'ai-policy-review', 'agent-ops-retainer', 'aios', 'fusional-canvas', 'agentstack', 'tools', 'writing'];
 
+test('finalized positioning is exact in the hero, shared descriptions, and brand kit', () => {
+  const positioning = 'FusionAL implements one AI workflow for businesses — summarizing inquiries, drafting replies for human review, and recording the next step.';
+  assert.ok(normalize(page()).includes(positioning));
+  const layout = read('src/app/layout.tsx');
+  assert.equal(layout.split(positioning).length - 1, 3);
+  const brand = read('brand/constant-contact-kit/BRAND-KIT.md');
+  assert.ok(brand.includes(`**Descriptor:** ${positioning}`));
+  assert.ok(brand.includes('**Tagline:** Keep it Flowing while always Knowing'));
+  assert.doesNotMatch(`${page()} ${layout} ${brand}`, /150\+|New York|Regulated AI Gateway|Every tool\. One gate/i);
+});
+
 test('all existing page routes remain, with no direct payment enrollment', () => {
   const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)]);
   assert.equal(walk(join(root, 'src/app')).filter((p) => p.endsWith('/page.tsx')).length, routes.length);

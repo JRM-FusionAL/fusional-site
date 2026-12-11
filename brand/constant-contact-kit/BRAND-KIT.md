@@ -2,8 +2,8 @@
 
 **Name:** FusionAL (one word, capital "AL")
 **Site:** https://fusional.dev
-**Tagline:** Every tool. One gate. Zero surprises.
-**Descriptor:** Regulated AI Gateway
+**Tagline:** Keep it Flowing while always Knowing
+**Descriptor:** FusionAL implements one AI workflow for businesses — summarizing inquiries, drafting replies for human review, and recording the next step.
 
 ## Colors
 | Name | Hex | Use |
