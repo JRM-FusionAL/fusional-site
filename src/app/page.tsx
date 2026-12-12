@@ -73,21 +73,20 @@ export default function Home() {
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
         <div className="relative mx-auto flex min-h-[80vh] max-w-6xl flex-col justify-end px-6 pb-20 pt-24 md:pt-40">
-          <p className="eyebrow mb-4">AI implementation for small businesses</p>
+          <p className="eyebrow mb-4">AI automation &amp; systems development</p>
           <h1 className="max-w-3xl text-4xl font-bold leading-tight sm:text-5xl md:text-7xl">
-            Less time sorting inquiries. More time doing the work.
+            Make your tools work together.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-paper/80">
-            I help small businesses put AI to work on one recurring task.
-            Start with customer inquiries: summarize the request, draft a
-            response for your review, and record the next step in the tools
-            your team already uses.
+            FusionAL builds AI automation, software integrations, and custom
+            tools for businesses. Start with the work your team repeats or
+            the information that gets lost between systems.
           </p>
           <p className="mt-4 text-sm italic text-paper/50">
             Keep it{" "}
-            <span className="text-molten not-italic font-semibold">Flowing</span>{" "}
+            <span className="text-molten not-italic font-semibold">flowing</span>{" "}
             while always{" "}
-            <span className="text-gold not-italic font-semibold">Knowing</span>.
+            <span className="text-gold not-italic font-semibold">knowing</span>
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <Link
@@ -106,9 +105,31 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-6 py-20" aria-labelledby="services-heading">
+        <p className="eyebrow mb-4">What we build</p>
+        <h2 id="services-heading" className="text-3xl font-bold md:text-4xl">
+          Start with the problem, then choose the tools.
+        </h2>
+        <div className="mt-8 grid gap-8 md:grid-cols-3">
+          <div>
+            <h3 className="text-xl font-semibold">Workflow automation</h3>
+            <p className="mt-2 text-paper/70">Route requests, flag missing details, and prepare drafts for human review.</p>
+          </div>
+          <div>
+            <h3 className="text-xl font-semibold">Software integrations</h3>
+            <p className="mt-2 text-paper/70">Connect existing apps so people can stop retyping records and see what needs attention.</p>
+          </div>
+          <div>
+            <h3 className="text-xl font-semibold">Custom software</h3>
+            <p className="mt-2 text-paper/70">Build an internal tool or a better review screen when your existing tools cannot do the job. We scope and quote it separately.</p>
+          </div>
+        </div>
+        <p className="mt-8 max-w-2xl text-paper/70">We check whether your current software already solves the problem before recommending a build.</p>
+      </section>
+
       <section id="offers" className="border-b border-line">
         <div className="mx-auto max-w-6xl px-6 py-24">
-          <p className="eyebrow mb-4">Pricing</p>
+          <p className="eyebrow mb-4">Fixed-scope workflow pricing</p>
           <h2 className="mb-12 max-w-2xl text-3xl font-bold md:text-4xl">
             One useful workflow, from first conversation to handoff.
           </h2>
@@ -137,6 +158,9 @@ export default function Home() {
             ))}
           </div>
           <p className="mt-8 text-sm text-paper/60">
+            FusionAL implements one AI workflow for businesses — summarizing inquiries, drafting replies for human review, and recording the next step.
+          </p>
+          <p className="mt-4 text-sm text-paper/60">
             Every build starts with a conversation about how your team handles
             the work today, and whether AI, ordinary automation, or a simpler
             process fits. No MCP setup is required for this conversation. We

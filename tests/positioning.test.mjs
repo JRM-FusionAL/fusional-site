@@ -19,17 +19,31 @@ test('all existing page routes remain, with no direct payment enrollment', () =>
   }
 });
 
+test('broad positioning covers automation, integrations and custom software without geographic branches', () => {
+  const positioning = 'FusionAL implements one AI workflow for businesses — summarizing inquiries, drafting replies for human review, and recording the next step.';
+  const home = normalize(page());
+  const workflow = page('small-business-ai');
+  const layout = read('src/app/layout.tsx');
+  assert.match(home, /FusionAL builds AI automation, software integrations, and custom tools for businesses/);
+  assert.match(home, /current software already solves the problem before recommending a build/);
+  assert.ok(home.split('id="offers"')[1].includes(positioning));
+  assert.match(layout, /FusionAL — AI Automation & Systems Development/);
+  assert.equal([...layout.matchAll(/description:\s*siteDescription/g)].length, 3);
+  assert.match(workflow, /Your team approves every customer message/);
+  for (const text of [home, workflow, layout]) assert.doesNotMatch(text, /New York|Kentucky|home.service|cleaning business/i);
+});
+
 test('home and shared metadata lead with lower-risk workflow services', () => {
   const home = normalize(page());
   const layout = read('src/app/layout.tsx');
-  assert.match(home, /AI implementation for small businesses/);
+  assert.match(home, /AI automation &amp; systems development/);
   assert.match(home, /confirm fit and scope before payment/);
   assert.match(home, /No MCP setup is required for this conversation/);
   assert.match(home, /workflowTiers/);
   assert.match(normalize(page('small-business-ai')), /workflowTiers/);
   assert.match(home, /id="contact"/);
   assert.match(home, /do not send credentials, customer records, or confidential data/i);
-  assert.match(layout, /AI Implementation for Small Businesses/);
+  assert.match(layout, /Workflow Automation/);
   assert.doesNotMatch(layout, /Governed AI for Regulated Industries/);
   const nav = layout.slice(layout.indexOf('const nav ='), layout.indexOf('export default'));
   assert.doesNotMatch(nav, /aios|fusional-canvas|ai-policy-review/);
@@ -78,9 +92,11 @@ test('legacy projects are historical, not current priced enrollment', () => {
   assert.match(form, /Request a conversation/);
 });
 
-test('historical payment URLs remain intact without marketing imports', () => {
+test('production payment URLs remain intact, including workflow tiers and legacy quote', () => {
   const links = read('src/lib/links.ts');
-  for (const token of ['8x25kC3QE8qWgOt2d533W05', 'dRmbJ00EsePk69PeZR33W06', 'aFabJ05YM8qW2XD19133W07', '7sY4gyevi22y41HcRJ33W00', '28E8wO2MA4aGaq5bNF33W02', '14A9AScnafTo7dT04X33W01', 'bJeaEWbj6cHc7dT3h933W04', '00w4gycnagXs2XDeZR33W03']) {
+  // PR #29 retired AIOS/Canvas URLs and added the approved workflow tiers.
+  // Preserve the production contract, rather than restoring retired offers.
+  for (const token of ['8x25kC3QE8qWgOt2d533W05', 'dRmbJ00EsePk69PeZR33W06', 'aFabJ05YM8qW2XD19133W07', '28EfZg2MAgXs69P8Bt33W08', '7sY8wObj66iOfKpeZR33W09', '3cI5kC4UIgXscydaJB33W0a', '00w4gycnagXs2XDeZR33W03']) {
     assert.ok(links.includes(`https://buy.stripe.com/${token}`));
   }
 });
@@ -92,4 +108,17 @@ test('hero loading and font performance choices are preserved', () => {
   assert.match(home, /srcSet=\{HERO_STILL.avif\}/);
   assert.match(home, /<HeroVideo \/>/);
   assert.match(read('src/app/layout.tsx'), /preload: false/);
+});
+
+test('homepage retains Jonathan’s exact tagline', () => {
+  const hero = normalize(page().split('<section')[1].split('</section>')[0]);
+  const expectedMarkup = normalize(`
+    <p className="mt-4 text-sm italic text-paper/50">
+    Keep it{" "}
+    <span className="text-molten not-italic font-semibold">flowing</span>{" "}
+    while always{" "}
+    <span className="text-gold not-italic font-semibold">knowing</span>
+    </p>
+  `).trim();
+  assert.ok(hero.includes(expectedMarkup));
 });
