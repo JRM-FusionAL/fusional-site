@@ -25,15 +25,16 @@ const spaceGrotesk = Space_Grotesk({
   preload: false,
 });
 
+const siteTitle = "FusionAL — AI Automation & Systems Development";
+const siteDescription = "FusionAL builds AI automation, software integrations, and custom tools for businesses. Start with one workflow or connect the systems your team already uses.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://fusional.dev"),
-  title: "FusionAL — AI Implementation for Small Businesses",
-  description:
-    "FusionAL implements one AI workflow for businesses — summarizing inquiries, drafting replies for human review, and recording the next step.",
+  title: siteTitle,
+  description: siteDescription,
   openGraph: {
-    title: "FusionAL — AI Implementation for Small Businesses",
-    description:
-      "FusionAL implements one AI workflow for businesses — summarizing inquiries, drafting replies for human review, and recording the next step.",
+    title: siteTitle,
+    description: siteDescription,
     url: "https://fusional.dev",
     siteName: "FusionAL",
     images: [{ url: "/assets/og-card.jpg", width: 1200, height: 630 }],
@@ -41,15 +42,14 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "FusionAL — AI Implementation for Small Businesses",
-    description:
-      "FusionAL implements one AI workflow for businesses — summarizing inquiries, drafting replies for human review, and recording the next step.",
+    title: siteTitle,
+    description: siteDescription,
     images: ["/assets/og-card.jpg"],
   },
 };
 
 const nav = [
-  { href: "/small-business-ai", label: "Small Business AI" },
+  { href: "/small-business-ai", label: "Workflow Automation" },
   { href: "/tools", label: "Open Source" },
   { href: "/writing", label: "Writing" },
 ];

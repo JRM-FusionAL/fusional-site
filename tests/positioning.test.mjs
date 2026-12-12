@@ -19,25 +19,31 @@ test('all existing page routes remain, with no direct payment enrollment', () =>
   }
 });
 
-test('hero and shared metadata preserve the exact approved positioning', () => {
+test('broad positioning covers automation, integrations and custom software without geographic branches', () => {
   const positioning = 'FusionAL implements one AI workflow for businesses — summarizing inquiries, drafting replies for human review, and recording the next step.';
-  const hero = page().split('<section')[1].split('</section>')[0];
-  assert.ok(hero.includes(positioning));
-  const descriptions = [...read('src/app/layout.tsx').matchAll(/description:\s*"([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(descriptions, [positioning, positioning, positioning]);
+  const home = normalize(page());
+  const workflow = page('small-business-ai');
+  const layout = read('src/app/layout.tsx');
+  assert.match(home, /FusionAL builds AI automation, software integrations, and custom tools for businesses/);
+  assert.match(home, /current software already solves the problem before recommending a build/);
+  assert.ok(home.split('id="offers"')[1].includes(positioning));
+  assert.match(layout, /FusionAL — AI Automation & Systems Development/);
+  assert.equal([...layout.matchAll(/description:\s*siteDescription/g)].length, 3);
+  assert.match(workflow, /Your team approves every customer message/);
+  for (const text of [home, workflow, layout]) assert.doesNotMatch(text, /New York|Kentucky|home.service|cleaning business/i);
 });
 
 test('home and shared metadata lead with lower-risk workflow services', () => {
   const home = normalize(page());
   const layout = read('src/app/layout.tsx');
-  assert.match(home, /AI implementation for small businesses/);
+  assert.match(home, /AI automation &amp; systems development/);
   assert.match(home, /confirm fit and scope before payment/);
   assert.match(home, /No MCP setup is required for this conversation/);
   assert.match(home, /workflowTiers/);
   assert.match(normalize(page('small-business-ai')), /workflowTiers/);
   assert.match(home, /id="contact"/);
   assert.match(home, /do not send credentials, customer records, or confidential data/i);
-  assert.match(layout, /AI Implementation for Small Businesses/);
+  assert.match(layout, /Workflow Automation/);
   assert.doesNotMatch(layout, /Governed AI for Regulated Industries/);
   const nav = layout.slice(layout.indexOf('const nav ='), layout.indexOf('export default'));
   assert.doesNotMatch(nav, /aios|fusional-canvas|ai-policy-review/);
@@ -102,4 +108,10 @@ test('hero loading and font performance choices are preserved', () => {
   assert.match(home, /srcSet=\{HERO_STILL.avif\}/);
   assert.match(home, /<HeroVideo \/>/);
   assert.match(read('src/app/layout.tsx'), /preload: false/);
+});
+
+test('homepage retains Jonathan’s exact tagline', () => {
+  const hero = page().split('<section')[1].split('</section>')[0];
+  const tagline = hero.match(/<p className="mt-4 text-sm italic text-paper\/50">([\s\S]+?)<\/p>/)?.[1];
+  assert.equal(normalize((tagline ?? '').replace(/<[^>]+>|\{" "\}/g, '')).trim(), 'Keep it flowing while always knowing');
 });

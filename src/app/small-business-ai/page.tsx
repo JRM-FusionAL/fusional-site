@@ -4,13 +4,13 @@ import { BOOKING_URL, CONTACT_EMAIL } from "@/lib/links";
 import { workflowTiers } from "@/lib/offers";
 
 export const metadata: Metadata = {
-  title: "AI Implementation for Small Businesses | FusionAL",
+  title: "Workflow Automation | FusionAL",
   description:
     "Put AI to work on one recurring business task. Start with inquiry summaries, response drafts for human review, and a clear next step in your existing tools. Scope and quote agreed first.",
 };
 
 const steps = [
-  ["Understand the task", "Walk through a recent inquiry, your current response process, the tools involved, and where work gets repeated. Decide whether AI adds anything useful."],
+  ["Understand the task", "Walk through one recent example, the tools involved, and where work gets repeated or loses an owner. Check whether an existing feature or a simple rule can solve it first."],
   ["Agree the work", "Choose one source, one kind of inquiry, one draft for review, and one place to record the next step. Agree the price, access, timing, and acceptance checks in writing."],
   ["Build and check", "Configure the workflow in agreed accounts. Test ordinary requests, missing details, duplicates, and tool failures. A person reviews and approves each customer message."],
   ["Hand it over", "Get a walkthrough, written operating instructions, a review checklist, and a way to pause the workflow. Your team knows who owns the next step."],
@@ -20,10 +20,10 @@ export default function SmallBusinessAI() {
   return (
     <>
       <section className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <p className="eyebrow mb-4">AI implementation for small businesses</p>
-        <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">Put one recurring task to work with AI.</h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/75">I help small businesses set up useful AI workflows in the tools they already use. A practical place to start is the work between a customer inquiry and a clear next step.</p>
-        <p className="mt-4 max-w-2xl text-paper/65">AI can summarize the request and prepare a response. Your team checks it, approves the message, and stays responsible for what happens next.</p>
+        <p className="eyebrow mb-4">Workflow automation</p>
+        <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">Fix one handoff your team repeats.</h1>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-paper/75">Start with one workflow in the tools your team already uses. For example, turn an incoming request into work someone owns, with missing details flagged and a next step recorded.</p>
+        <p className="mt-4 max-w-2xl text-paper/65">If AI helps, it can summarize the request and draft a reply. Your team approves every customer message and stays responsible for what happens next.</p>
         <div className="mt-8 flex flex-wrap gap-4">
           <a href={BOOKING_URL} className="rounded-full bg-molten px-6 py-3 font-semibold text-ink hover:bg-gold">Discuss one task</a>
           <a href={`mailto:${CONTACT_EMAIL}`} className="rounded-full border border-gold px-6 py-3 text-gold">Email Jonathan</a>
@@ -35,15 +35,15 @@ export default function SmallBusinessAI() {
         <div className="mx-auto max-w-6xl px-6 py-20">
           <p className="eyebrow mb-4">An example to discuss</p>
           <h2 className="max-w-2xl text-3xl font-bold">From an inquiry to a response you can review.</h2>
-          <p className="mt-4 max-w-2xl text-paper/65">Illustrative cleaning-business example. This is a fictional walkthrough, not a customer result or a live AI demonstration.</p>
+          <p className="mt-4 max-w-2xl text-paper/65">This fictional service inquiry is one example, not a customer result or a live AI demonstration.</p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             <article className="rounded-2xl border border-line bg-ink-2 p-7">
               <p className="eyebrow text-gold">1. Customer request</p>
-              <p className="mt-4 text-paper/80">“Do you offer recurring cleaning for a two-bedroom home? What information do you need for an estimate?”</p>
+              <p className="mt-4 text-paper/80">“Could you send me an estimate for ongoing service? What information do you need from me?”</p>
             </article>
             <article className="rounded-2xl border border-line bg-ink-2 p-7">
               <p className="eyebrow text-gold">2. Draft for review</p>
-              <p className="mt-4 text-paper/80">“Thanks for getting in touch. What area is the home in, and how often would you like cleaning? Our team will review those details before confirming an estimate.”</p>
+              <p className="mt-4 text-paper/80">“Thanks for getting in touch. Could you share the service location and how often you need help? Our team will review those details before preparing an estimate.”</p>
               <p className="mt-4 text-sm text-paper/55">Based on an agreed response guide. It does not invent a price or confirm availability.</p>
             </article>
             <article className="rounded-2xl border border-line bg-ink-2 p-7">
