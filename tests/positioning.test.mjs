@@ -111,7 +111,14 @@ test('hero loading and font performance choices are preserved', () => {
 });
 
 test('homepage retains Jonathan’s exact tagline', () => {
-  const hero = page().split('<section')[1].split('</section>')[0];
-  const tagline = hero.match(/<p className="mt-4 text-sm italic text-paper\/50">([\s\S]+?)<\/p>/)?.[1];
-  assert.equal(normalize((tagline ?? '').replace(/<[^>]+>|\{" "\}/g, '')).trim(), 'Keep it flowing while always knowing');
+  const hero = normalize(page().split('<section')[1].split('</section>')[0]);
+  const expectedMarkup = normalize(`
+    <p className="mt-4 text-sm italic text-paper/50">
+    Keep it{" "}
+    <span className="text-molten not-italic font-semibold">flowing</span>{" "}
+    while always{" "}
+    <span className="text-gold not-italic font-semibold">knowing</span>
+    </p>
+  `).trim();
+  assert.ok(hero.includes(expectedMarkup));
 });
